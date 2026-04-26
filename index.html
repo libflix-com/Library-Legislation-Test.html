@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibFlix – Library Legislation in India Quiz (38 Questions)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1565C0;
+            --primary-mid: #1976D2;
+            --primary-light: #2196F3;
+            --accent: #42A5F5;
+            --accent-glow: #90CAF9;
+            --light-blue: #E3F2FD;
+            --dark: #0D47A1;
+            --white: #FFFFFF;
+            --gray: #90A4AE;
+            --text-dark: #0D1B2A;
+            --text-mid: #37474F;
+            --success: #2E7D32;
+            --success-light: #E8F5E9;
+            --danger: #C62828;
+            --danger-light: #FFEBEE;
+            --warning: #F57C00;
+            --warning-light: #FFF3E0;
+            --card-shadow: 0 8px 32px rgba(21, 101, 192, 0.10);
+            --card-shadow-hover: 0 16px 48px rgba(21, 101, 192, 0.18);
+        }
+
+        * { box-sizing: border-box; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-ring {
+            0%   { box-shadow: 0 0 0 0 rgba(33,150,243,0.35); }
+            70%  { box-shadow: 0 0 0 14px rgba(33,150,243,0); }
+            100% { box-shadow: 0 0 0 0 rgba(33,150,243,0); }
+        }
+
+        body {
+            background: #F0F6FF;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1100;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary-mid) 100%);
+            box-shadow: 0 4px 24px rgba(13,71,161,0.18);
+            padding: 0.7rem 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: white !important;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        .brand-badge {
+            background: var(--accent);
+            color: var(--dark);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-left: 2px;
+            align-self: flex-end;
+            margin-bottom: 3px;
+        }
+        .navbar-actions { display: flex; align-items: center; gap: 0.8rem; }
+        .timer {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.45rem 1.1rem;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+        }
+        .timer.warning { background: rgba(255,152,0,0.3); border-color: rgba(255,152,0,0.5); color: #FFE082; }
+        .timer.danger { background: rgba(244,67,54,0.4); border-color: rgba(244,67,54,0.6); color: #FFCDD2; animation: pulse-ring 1s infinite; }
+        .nav-action-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 0.45rem 1.1rem;
+            border-radius: 24px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 0.45rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .nav-action-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+        .nav-action-btn.submit-btn { background: #4CAF50; border-color: #4CAF50; }
+        .nav-action-btn.submit-btn:hover { background: #43A047; }
+        .nav-action-btn.save-btn { background: #FF9800; border-color: #FF9800; }
+        .nav-action-btn.save-btn:hover { background: #F57C00; }
+
+        .welcome-screen {
+            max-width: 780px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+            animation: fadeUp 0.6s ease both;
+        }
+        .welcome-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-light) 100%);
+            border-radius: 24px 24px 0 0;
+            padding: 2.5rem 2.5rem 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .resume-banner {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            margin: -1rem 1rem 1rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid #FF9800;
+        }
+        .resume-banner button {
+            background: #FF9800;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .resume-banner button:hover { background: #F57C00; transform: translateY(-1px); }
+        .welcome-hero .quiz-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-glow);
+            margin-bottom: 0.5rem;
+        }
+        .welcome-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0 0 0.3rem;
+            line-height: 1.2;
+        }
+        .welcome-hero p {
+            color: rgba(255,255,255,0.72);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        .stats-row {
+            background: white;
+            border-left: 1px solid rgba(21,101,192,0.08);
+            border-right: 1px solid rgba(21,101,192,0.08);
+            display: flex;
+            justify-content: space-around;
+            padding: 1.4rem 1rem;
+            gap: 0.5rem;
+        }
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            border-right: 1px solid #E3EAF5;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-mid);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 0.25rem;
+        }
+        .instructions-card {
+            background: white;
+            border-radius: 0 0 24px 24px;
+            border: 1px solid rgba(21,101,192,0.08);
+            border-top: none;
+            padding: 2rem 2.5rem;
+        }
+        .instructions-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .instruction-item {
+            display: flex; align-items: flex-start; gap: 0.9rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.6rem;
+            background: #F5F9FF;
+            border: 1px solid rgba(21,101,192,0.07);
+            transition: all 0.2s;
+        }
+        .instruction-item:hover { background: white; border-color: var(--accent); transform: translateX(4px); }
+        .instr-icon {
+            width: 34px; height: 34px; border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: white; flex-shrink: 0;
+        }
+        .instr-icon.s { background: #4CAF50; }
+        .instr-icon.w { background: #FF9800; }
+        .instr-icon.d { background: #F44336; }
+        .instr-icon.i { background: var(--primary-light); }
+        .instruction-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.5; padding-top: 6px; }
+        .start-btn {
+            display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+            width: 100%; padding: 1rem 2rem; margin-top: 1.8rem;
+            background: linear-gradient(90deg, var(--dark) 0%, var(--primary-light) 100%);
+            color: white; border: none; border-radius: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(21,101,192,0.28);
+            animation: pulse-ring 2.5s infinite;
+        }
+        .start-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(21,101,192,0.38); }
+
+        .stats-mini {
+            background: white;
+            border-bottom: 1px solid rgba(21,101,192,0.08);
+            padding: 0.7rem 1rem;
+            display: flex; justify-content: center; gap: 2.5rem;
+            align-items: center;
+            position: sticky; top: 62px; z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+        .stats-mini-item { text-align: center; }
+        .stats-mini-value { font-size: 1.15rem; font-weight: 700; color: var(--primary-mid); }
+        .stats-mini-label { font-size: 0.72rem; color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+
+        .question-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1.5rem auto;
+            max-width: 820px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(21,101,192,0.08);
+            animation: fadeUp 0.4s ease both;
+        }
+        .question-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.2rem; padding-bottom: 1rem;
+            border-bottom: 1px solid #EEF2FA;
+        }
+        .question-number {
+            font-size: 0.82rem; font-weight: 600; color: var(--gray);
+            display: flex; align-items: center; gap: 0.4rem;
+            text-transform: uppercase; letter-spacing: 0.8px;
+        }
+        .question-status {
+            font-size: 0.78rem; font-weight: 600;
+            padding: 0.35rem 0.9rem; border-radius: 20px;
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .question-status.answered { background: #E8F5E9; color: #2E7D32; }
+        .question-status.marked    { background: #FFF8E1; color: #F57C00; }
+        .question-status.unanswered{ background: #F5F9FF; color: var(--gray); }
+        .question-box {
+            background: #F5F9FF; border-radius: 12px; padding: 1.3rem 1.4rem;
+            margin-bottom: 1.4rem; font-size: 1rem; font-weight: 500;
+            color: var(--text-dark); line-height: 1.7;
+            border: 1px solid rgba(21,101,192,0.08);
+        }
+        .options-container { display: flex; flex-direction: column; gap: 0.7rem; }
+        .option-card {
+            background: white; border: 1.5px solid #E3EAF5;
+            border-radius: 10px; padding: 0.85rem 1rem 0.85rem 3.2rem;
+            cursor: pointer; transition: all 0.2s ease;
+            position: relative; font-size: 0.93rem; font-weight: 400;
+            color: var(--text-mid); display: flex; align-items: center;
+        }
+        .option-card:hover { background: #F0F6FF; border-color: var(--primary-light); transform: translateX(4px); }
+        .option-card::before {
+            content: attr(data-option);
+            position: absolute; left: 0; top: 0;
+            width: 2.7rem; height: 100%;
+            background: #F5F9FF;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--primary-mid); font-size: 0.88rem;
+            border-right: 1.5px solid #E3EAF5;
+            border-radius: 8px 0 0 8px;
+        }
+        .option-card.selected {
+            background: linear-gradient(90deg, var(--primary-mid) 0%, var(--primary-light) 100%);
+            color: white; border-color: var(--primary-mid);
+        }
+        .option-card.selected::before {
+            background: rgba(255,255,255,0.15); color: white;
+            border-right: 1.5px solid rgba(255,255,255,0.2);
+        }
+
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(12px);
+            padding: 0.9rem 1.2rem;
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.09);
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1050;
+            border-top: 1px solid rgba(21,101,192,0.1);
+        }
+        .nav-btn {
+            padding: 0.75rem 1.8rem; border-radius: 12px;
+            font-weight: 700; font-size: 0.9rem;
+            transition: all 0.25s ease; min-width: 130px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            border: 1.5px solid #D6E4F7;
+            background: white; color: var(--primary-mid);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .nav-btn:hover { background: var(--primary-mid); color: white; border-color: var(--primary-mid); transform: translateY(-2px); }
+        .nav-btn:disabled { opacity: 0.45; transform: none; cursor: not-allowed; }
+        .nav-btn.mark-btn { color: var(--warning); border-color: #FFE0B2; }
+        .nav-btn.mark-btn:hover { background: var(--warning); color: white; border-color: var(--warning); }
+
+        .modal-content { border: none; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .modal-header { border-bottom: 1px solid #EEF2FA; padding: 1.2rem 1.6rem; }
+        .modal-title { font-weight: 700; font-size: 1rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.6rem; }
+        .questions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 0.55rem; padding: 1.2rem; }
+        .grid-btn {
+            aspect-ratio: 1; border: 1.5px solid #E3EAF5; border-radius: 10px;
+            font-weight: 600; font-size: 0.85rem; transition: all 0.2s;
+            background: white; color: var(--gray); cursor: pointer;
+        }
+        .grid-btn:hover { border-color: var(--primary-light); color: var(--primary-mid); background: #F0F6FF; transform: scale(1.05); }
+        .grid-btn.active   { background: var(--primary-mid); color: white; border-color: var(--primary-mid); }
+        .grid-btn.answered { background: #E8F5E9; color: #2E7D32; border-color: #A5D6A7; }
+        .grid-btn.marked   { background: #FFF8E1; color: #F57C00; border-color: #FFD54F; }
+        .grid-legend { display: flex; gap: 1.2rem; padding: 0.5rem 1.2rem 1rem; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--gray); font-weight: 600; }
+        .legend-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+        .legend-dot.answered { background: #E8F5E9; border: 1.5px solid #A5D6A7; }
+        .legend-dot.marked   { background: #FFF8E1; border: 1.5px solid #FFD54F; }
+        .legend-dot.current  { background: var(--primary-mid); }
+        .legend-dot.unanswered{ background: white; border: 1.5px solid #E3EAF5; }
+
+        .result-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary-light) 100%);
+            border-radius: 24px; padding: 2.5rem 2rem; text-align: center;
+            color: white; margin-bottom: 2rem; position: relative; overflow: hidden;
+        }
+        .result-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .result-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem; font-weight: 900; line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+        .result-score-label { font-size: 1rem; opacity: 0.8; font-weight: 500; }
+        .result-stats {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 1rem; margin-top: 2rem;
+        }
+        .result-stat-card {
+            background: white; border-radius: 16px; padding: 1.4rem 1rem; text-align: center;
+            box-shadow: var(--card-shadow); border: 1px solid rgba(21,101,192,0.06);
+        }
+        .result-stat-val { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; }
+        .result-stat-lbl { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray); margin-top: 0.2rem; }
+
+        .solution-card {
+            background: white; border-radius: 16px; padding: 1.6rem;
+            margin-bottom: 1.4rem; box-shadow: var(--card-shadow);
+            border: 1px solid rgba(21,101,192,0.07);
+            transition: transform 0.2s;
+        }
+        .solution-card:hover { transform: translateY(-2px); }
+        .solution-q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .solution-q-num { font-weight: 700; color: var(--text-dark); font-size: 1rem; }
+        .solution-question {
+            background: #F5F9FF; border-radius: 10px; padding: 1rem 1.2rem;
+            margin-bottom: 1rem; font-size: 0.95rem; font-weight: 500;
+            color: var(--text-dark); line-height: 1.6;
+            border: 1px solid rgba(21,101,192,0.08);
+        }
+        .solution-option {
+            background: white; border: 1.5px solid #E3EAF5; border-radius: 8px;
+            padding: 0.75rem 0.8rem 0.75rem 2.8rem; margin-bottom: 0.5rem;
+            position: relative; font-size: 0.88rem; color: var(--text-mid);
+        }
+        .solution-option::before {
+            content: attr(data-option); position: absolute; left: 0; top: 0;
+            width: 2.4rem; height: 100%; background: #F5F9FF;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--primary-mid); font-size: 0.85rem;
+            border-right: 1.5px solid #E3EAF5; border-radius: 6px 0 0 6px;
+        }
+        .solution-option.correct { background: #E8F5E9; border-color: #4CAF50; border-width: 2px; }
+        .solution-option.correct::before { background: #4CAF50; color: white; border-color: #4CAF50; }
+        .solution-option.user-incorrect { background: #FFEBEE; border-color: #F44336; border-width: 2px; }
+        .solution-option.user-incorrect::before { background: #F44336; color: white; border-color: #F44336; }
+        .solution-status {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.4rem 1rem; border-radius: 20px;
+            font-size: 0.82rem; font-weight: 600;
+        }
+        .solution-status.correct-answer { background: var(--success-light); color: var(--success); }
+        .solution-status.wrong-answer   { background: var(--danger-light); color: var(--danger); }
+        .solution-status.not-attempted  { background: var(--warning-light); color: var(--warning); }
+        .solution-explanation {
+            margin-top: 1.2rem; padding: 1.2rem 1.4rem;
+            background: #F0F6FF; border-radius: 10px;
+            border-left: 4px solid var(--primary-light);
+        }
+        .solution-explanation h6 {
+            color: var(--primary-mid); font-weight: 700;
+            margin-bottom: 0.6rem; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .solution-explanation-content { color: var(--text-mid); line-height: 1.65; font-size: 0.9rem; }
+
+        .restart-quiz-btn {
+            background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        .restart-quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .welcome-hero { padding: 1.8rem 1.4rem 1.5rem; }
+            .welcome-hero h2 { font-size: 1.5rem; }
+            .instructions-card { padding: 1.4rem; }
+            .question-card { margin: 1rem; padding: 1.3rem; }
+            .nav-btn { padding: 0.65rem 1rem; min-width: auto; font-size: 0.82rem; }
+            .nav-btn span { display: none; }
+            .result-score { font-size: 3.5rem; }
+            .result-stats { grid-template-columns: 1fr 1fr 1fr; }
+            .result-stat-val { font-size: 1.8rem; }
+            .stats-mini { gap: 1.5rem; }
+            .navbar-actions .nav-action-btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container-fluid">
+        <a href="#" class="navbar-brand">
+            <i class="fas fa-book-open"></i>
+            LibFlix<span class="brand-badge">LIS</span>
+        </a>
+        <div class="navbar-actions" id="pre-test-actions">
+            <span style="color:rgba(255,255,255,0.7); font-size:0.85rem; font-weight:500;">Library Legislation in India Quiz</span>
+        </div>
+        <div class="navbar-actions" id="test-actions" style="display:none;">
+            <div class="timer" id="timer"><i class="far fa-clock me-1"></i>00:30:00</div>
+            <button class="nav-action-btn" onclick="showQuestionsGrid()">
+                <i class="fas fa-th-large"></i><span> Overview</span>
+            </button>
+            <button class="nav-action-btn save-btn" onclick="saveProgress()">
+                <i class="fas fa-save"></i><span> Save</span>
+            </button>
+            <button class="nav-action-btn submit-btn" onclick="confirmSubmit()">
+                <i class="fas fa-paper-plane"></i><span> Submit</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div id="toast-container" style="position: fixed; top: 80px; right: 20px; z-index: 1100;"></div>
+
+<div id="welcome-screen">
+    <div class="welcome-screen">
+        <div class="welcome-hero">
+            <div class="quiz-label"><i class="fas fa-layer-group me-1"></i> Library & Information Science</div>
+            <h2>Library Legislation in India</h2>
+            <p>Master Indian library laws, state acts, library cess provisions, copyright regulations, committees & regulatory frameworks in library science.</p>
+        </div>
+        <div id="resume-banner" style="display:none;" class="resume-banner">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <i class="fas fa-history text-warning me-2"></i>
+                    <strong>Incomplete Quiz Detected!</strong> You have a saved progress from your last session.
+                </div>
+                <button class="btn btn-sm" onclick="resumeQuiz()">Resume Quiz →</button>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="stat-value">38</div>
+                <div class="stat-label">Questions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">30</div>
+                <div class="stat-label">Minutes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">57</div>
+                <div class="stat-label">Total Marks</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">+1.5 / −0.5</div>
+                <div class="stat-label">Marking</div>
+            </div>
+        </div>
+        <div class="instructions-card">
+            <h5><i class="fas fa-info-circle" style="color:var(--primary-light)"></i> Instructions</h5>
+            <div class="instruction-item">
+                <div class="instr-icon s"><i class="fas fa-check"></i></div>
+                <div class="instruction-text">Each correct answer earns <strong>+1.5 marks</strong>. Each wrong answer deducts <strong>0.5 marks</strong>. Unattempted questions carry no penalty.</div>
+            </div>
+            <div class="instruction-item">
+                <div class="instr-icon w"><i class="fas fa-clock"></i></div>
+                <div class="instruction-text">You have <strong>30 minutes</strong> to complete all 38 questions. The test auto-submits when time runs out.</div>
+            </div>
+            <div class="instruction-item">
+                <div class="instr-icon i"><i class="fas fa-bookmark"></i></div>
+                <div class="instruction-text">Use <strong>Mark for Review</strong> to flag questions you want to revisit. Use Overview to jump between questions.</div>
+            </div>
+            <div class="instruction-item">
+                <div class="instr-icon d"><i class="fas fa-save"></i></div>
+                <div class="instruction-text">Your progress is automatically saved. You can also click <strong>Save</strong> to manually backup your progress.</div>
+            </div>
+            <button class="start-btn" onclick="startTest(false)">
+                <i class="fas fa-play-circle"></i> Start Quiz Now
+            </button>
+            <button class="start-btn" onclick="resetAndStart()" style="background: linear-gradient(90deg, #F57C00 0%, #FF9800 100%); margin-top: 1rem;">
+                <i class="fas fa-trash-alt"></i> Reset & Start Fresh
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="test-content" style="display:none;">
+    <div class="stats-mini">
+        <div class="stats-mini-item">
+            <div class="stats-mini-value" id="mini-total">1 / 38</div>
+            <div class="stats-mini-label">Question</div>
+        </div>
+        <div class="stats-mini-item">
+            <div class="stats-mini-value" id="mini-attempted" style="color:#2E7D32">0</div>
+            <div class="stats-mini-label">Attempted</div>
+        </div>
+        <div class="stats-mini-item">
+            <div class="stats-mini-value" id="mini-skipped" style="color:#F57C00">0</div>
+            <div class="stats-mini-label">Not Attempted</div>
+        </div>
+        <div class="stats-mini-item">
+            <div class="stats-mini-value" id="mini-marked" style="color:#FF9800">0</div>
+            <div class="stats-mini-label">Marked</div>
+        </div>
+    </div>
+    <div class="question-card" id="question-container"></div>
+</div>
+
+<div id="bottom-nav" class="bottom-nav" style="display:none;">
+    <button id="prev-btn" class="nav-btn" onclick="prevQuestion()">
+        <i class="fas fa-arrow-left"></i><span>Previous</span>
+    </button>
+    <button class="nav-btn mark-btn" onclick="markForReview()">
+        <i class="fas fa-bookmark"></i><span>Mark Review</span>
+    </button>
+    <button id="next-btn" class="nav-btn" onclick="nextQuestion()">
+        <span>Next</span><i class="fas fa-arrow-right"></i>
+    </button>
+</div>
+
+<div class="modal fade" id="questionsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-th-large" style="color:var(--primary-light)"></i> Questions Overview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="questions-grid" id="questions-grid"></div>
+                <div class="grid-legend">
+                    <div class="legend-item"><div class="legend-dot current"></div> Current</div>
+                    <div class="legend-item"><div class="legend-dot answered"></div> Answered</div>
+                    <div class="legend-item"><div class="legend-dot marked"></div> Marked</div>
+                    <div class="legend-item"><div class="legend-dot unanswered"></div> Unattempted</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="submitConfirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title"><i class="fas fa-paper-plane" style="color:var(--primary-light)"></i> Submit Quiz</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-warning d-flex align-items-center gap-2 mb-4">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Are you sure? You cannot change answers after submission.</span>
+                </div>
+                <div id="submit-summary" style="margin-bottom:1.2rem;"></div>
+                <div class="d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal"><i class="fas fa-times me-2"></i>Cancel</button>
+                    <button type="button" class="btn btn-primary px-4" onclick="finalSubmit()"><i class="fas fa-check me-2"></i>Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const questions = [
+  { question: "Which Law of library science emphasizes the obligation of the state to enact library legislation?", option_1: "First Law", option_2: "Second Law", option_3: "Third Law", option_4: "Fourth Law", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Second Law", solution_text: "Dr. S.R. Ranganathan's Second Law of Library Science ('Every reader his or her book') emphasizes the state's role in ensuring libraries are adequately funded and supported. It implies an obligation on the state to provide library services to all citizens regardless of socio-economic status, which necessitates formal library legislation." },
+  { question: "What is the main source of income in public libraries?", option_1: "UGC", option_2: "Library Cess", option_3: "MHRD", option_4: "Gift/Donations", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Library Cess", solution_text: "A library cess is the primary mechanism by which state governments collect revenue for the functioning of public libraries. It acts as a surcharge levied on existing taxes (such as property or house tax) to provide a stable financial base for the public library system." },
+  { question: "In which state of India was the first Public Library Act passed in 1948?", option_1: "Karnataka", option_2: "Madras (Now Tamil Nadu)", option_3: "Andhra Pradesh", option_4: "Maharashtra", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Madras (Tamil Nadu)", solution_text: "The Madras Public Libraries Act was the first library act introduced in independent India in 1948. It was enacted based on the persistent research and advocacy of Dr. S.R. Ranganathan and the Madras Library Association." },
+  { question: "How many states have enacted library legislation in India?", option_1: "10", option_2: "16", option_3: "19", option_4: "20", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "19 States", solution_text: "As per the Raja Rammohun Roy Library Foundation (RRRLF), a total of 19 states (along with one Union Territory) have successfully enacted library legislation in India, starting with Tamil Nadu in 1948 up to Telangana in 2015." },
+  { question: "Which state public library Act has a provision for collecting library cess from land revenue?", option_1: "Tamil Nadu", option_2: "Kerala", option_3: "Karnataka", option_4: "Andhra Pradesh", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Karnataka", solution_text: "The Karnataka Public Libraries Act (1965) features a unique broad-based tax strategy, levying a library cess as a 3% surcharge specifically tied to land revenue." },
+  { question: "In which Indian state is there no provision of library cess in its Public Library Act?", option_1: "Maharashtra", option_2: "Kerala", option_3: "Haryana", option_4: "Karnataka", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Maharashtra", solution_text: "The Maharashtra Public Library Act (1967) relies entirely on state grants and does not include any provision for levying a library cess. Other states like West Bengal (1979), Manipur (1988), and Bihar (2008) similarly do not collect a library cess." },
+  { question: "The model Public Library Act was presented by S.R. Ranganathan in 1930 at?", option_1: "Asian Educational Conference", option_2: "Andhra Desh Library Association Conference", option_3: "India Public Library Conference", option_4: "Madras Library Association Conference", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Asian Educational Conference", solution_text: "Dr. S.R. Ranganathan originally drafted the 'Model Library Act' and presented it as a formal conference paper during the All Asia Educational Conference held in Banaras in 1930." },
+  { question: "Who is the author of the 'Model Public Library and Information Services Act'?", option_1: "V. Venkatappaiah", option_2: "Dr. M.D. Sen", option_3: "K. P. Sinha", option_4: "Dr. S. R. Ranganathan", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "V. Venkatappaiah", solution_text: "Dr. V. Venkatappaiah drafted the Model Public Library and Information Services Act in 1989 (sponsored by the Indian Library Association), which was subsequently revised in 1995 and 2005 to suit the modern technological landscape." },
+  { question: "Who was the Chairman of the Advisory Committee for Libraries set up by the Government of India in 1957?", option_1: "Dr. S.R. Ranganathan", option_2: "Prof. C.R. Karisidappa", option_3: "K.P. Sinha", option_4: "V.K.R.V. Rao", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "K.P. Sinha", solution_text: "The Advisory Committee for Libraries, appointed in 1957, is widely known as the K.P. Sinha Committee. The committee's 1958 report recommended creating an expert committee for syllabus reorganization and providing UGC financial assistance to universities." },
+  { question: "According to the Delivery of Books and Newspapers (Public Libraries) Act, 1954, what is the statutory time limit for publisher to deliver books?", option_1: "15 days", option_2: "60 days", option_3: "30 days", option_4: "45 days", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "30 days", solution_text: "Indian library legislation mandates a strict 30-day statutory window for publishers to deliver copies of newly published books or newspapers to designated depository libraries." },
+  { question: "In which year was the 'Press and Registration of Books Act' of India passed?", option_1: "1867", option_2: "1968", option_3: "1854", option_4: "1956", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "1867", solution_text: "The Press and Registration of Books Act was enacted in 1867. It is the oldest surviving press regulation act in India, designed to regulate printing presses and newspapers through registration and to preserve copies of books." },
+  { question: "According to the Indian Copyright Act, 1957, copyright term for literary, dramatic, musical, and artistic works?", option_1: "40 years", option_2: "51 years", option_3: "45 years", option_4: "60 years", answer: 4, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "60 years", solution_text: "The Indian Copyright Act provides that copyright for original literary, dramatic, musical, and artistic works lasts for the lifetime of the author plus 60 years following the year of the author's death." },
+  { question: "According to the Kothari Commission (1964-66), recommended standard for library expenditure in university?", option_1: "10% to 15% of total budget", option_2: "6.5% to 10% of total budget", option_3: "4% to 6% of total budget", option_4: "A flat rate of 15%", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "6.5% to 10%", solution_text: "The Kothari Commission evaluated the Indian educational system and recommended a proportional method where 6.5% of the educational budget is considered reasonable for libraries. Depending on university development, this could go up to 10%." },
+  { question: "The Bhore Committee, which submitted its report in 1946, strongly recommended establishment of Central Library for which field?", option_1: "Agricultural Sciences", option_2: "Medical Sciences", option_3: "Legal Studies", option_4: "Engineering", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Medical Sciences", solution_text: "The Bhore Committee (appointed in 1943) focused on reorganization of health services in India. Noting poor condition of existing medical libraries, it strongly recommended establishment of a Central Medical Library." },
+  { question: "Which of the following is a key recommendation made by the National Knowledge Commission (NKC)?", option_1: "Setting up National Commission on Libraries", option_2: "Preparing national census of all libraries", option_3: "Establishing Central Library Fund", option_4: "All of the above", answer: 4, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "All of the above", solution_text: "The National Knowledge Commission (established in 2005) proposed vital reforms including creation of central library fund, conducting comprehensive national census of all libraries, and setting up independent National Mission on Libraries." },
+  { question: "Who was the Chairman of Working Group on Libraries appointed by Planning Commission in 1964?", option_1: "Dr. M.D. Sen", option_2: "Dr. V.K.R.V. Rao", option_3: "Dr. S.R. Ranganathan", option_4: "Dr. K.P. Sinha", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Dr. V.K.R.V. Rao", solution_text: "In 1964, the Planning Commission appointed a Working Group on Libraries under the chairmanship of Dr. V.K.R.V. Rao to plan library development for the Fourth Five-Year Plan." },
+  { question: "In which year was the 'Arunachal Pradesh Public Libraries Act' enacted?", option_1: "2003", option_2: "2006", option_3: "2009", option_4: "2011", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "2009", solution_text: "The Arunachal Pradesh Legislative Assembly passed the Act in 2009. Unique features include making enrollment of every student in public libraries compulsory upon reaching the eighth standard." },
+  { question: "Arrange State Public Libraries Acts chronologically: 1. Rajasthan 2. Bihar 3. Haryana 4. Goa", option_1: "3, 4, 1, 2", option_2: "4, 3, 1, 2", option_3: "3, 1, 4, 2", option_4: "2, 3, 4, 1", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "3, 4, 1, 2", solution_text: "The correct chronological order is: Haryana (1989), Goa (1993), Rajasthan (2006), and finally Bihar (2008)." },
+  { question: "In Goa Public Library Act, library cess is levied as a surcharge on?", option_1: "Land Revenue", option_2: "Property Tax", option_3: "Excise Duty on Beer and IMFL", option_4: "Vehicle Registration", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Excise Duty", solution_text: "The Goa Public Libraries Act utilizes a unique cess structure, levying a surcharge of ₹0.50 per bulk litre of beer and ₹0.50 on Indian Made Foreign Liquor (IMFL)." },
+  { question: "Who was the chairman of NAPLIS Committee in 1985?", option_1: "K.P. Sinha", option_2: "Prof. C.R. Karisidappa", option_3: "Prof. D.P. Chattopadhyay", option_4: "V.K.R.V. Rao", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Prof. D.P. Chattopadhyay", solution_text: "In 1985, the Government of India formed the Committee on National Policy on Library and Information System (CONPOLIS) under the chairmanship of Prof. D.P. Chattopadhyay." },
+  { question: "Under the Fair Dealing exceptions of Indian Copyright Act, public library can make how many copies for library use?", option_1: "One copy", option_2: "Two copies", option_3: "Three copies", option_4: "Unlimited copies", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Three copies", solution_text: "A public library can make up to three copies of a book for the library's use, provided that the specific book is not available for sale in India." },
+  { question: "How many libraries fall directly under Ministry of Culture, Government of India as of 2025?", option_1: "5", option_2: "7", option_3: "9", option_4: "12", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "7", solution_text: "The Ministry of Culture has 7 libraries under its purview, including National Library, RRRLF, Khuda Bakhsh Oriental Public Library, Delhi Public Library, and others." },
+  { question: "When was the UGC-INFONET Digital Library Consortium established?", option_1: "1st January, 2000", option_2: "28th December, 2003", option_3: "15th August, 2005", option_4: "2nd October, 1999", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "28th December, 2003", solution_text: "The UGC-INFONET Digital Library Consortium was formally inaugurated on 28th December 2003 by former President A.P.J. Abdul Kalam to provide cost-effective access to scholarly e-resources." },
+  { question: "The Model Public Libraries Bill of 1963 was sponsored by which government bodies?", option_1: "Ministry of Culture and RRRLF", option_2: "Ministry of Education and Planning Commission", option_3: "Indian Library Association", option_4: "University Grants Commission", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Ministry of Education and Planning Commission", solution_text: "Two versions of the Model Public Libraries Bill in 1963 were sponsored by the Government of India—one by the Ministry of Education and another by the Planning Commission." },
+  { question: "According to UNESCO Public Library Manifesto, public libraries should be maintained wholly from?", option_1: "Library Cess only", option_2: "Public funds", option_3: "Donations and grants", option_4: "Private sources", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Public funds", solution_text: "The UNESCO Public Library Manifesto 1994 explicitly recommends that public libraries be maintained wholly from public funds to ensure equitable access without direct charges to users." },
+  { question: "Under RTI Act 2005, maximum age limit for Chief Information Commissioner?", option_1: "60 years", option_2: "62 years", option_3: "65 years", option_4: "70 years", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "65 years", solution_text: "Section 13 of the RTI Act outlines that the Chief Information Commissioner holds office for a term of up to five years, or until they reach the age of sixty-five, whichever occurs first." },
+  { question: "In which year was Delivery of Books Act, 1954 amended to include serials and newspapers?", option_1: "1955", option_2: "1956", option_3: "1960", option_4: "1965", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "1956", solution_text: "The original 1954 Delivery of Books Act was amended in 1956 to explicitly mandate that publishers must also deliver copies of Newspapers and serials to designated depository libraries." },
+  { question: "Which commission recommended Imperial Library be declared copyright depository library?", option_1: "Fyzee Committee", option_2: "Richey Commission", option_3: "Wadia Committee", option_4: "Sinha Committee", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Richey Commission", solution_text: "In 1926, the Government of India appointed a committee under Mr. J.A. Richey to suggest measures for reorganizing library administration. A key recommendation was to declare the Imperial Library as a copyright depository library." },
+  { question: "The Fyzee Committee (1939) was appointed to establish Provincial Central Library in which state?", option_1: "Madras", option_2: "Bengal", option_3: "Bombay", option_4: "Delhi", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Bombay", solution_text: "The Government of Bombay appointed the A.A.A. Fyzee Committee in 1939 to explore the possibility of establishing a Provincial Central Library in Bombay along with three regional libraries." },
+  { question: "Which committee was constituted by UGC in 1967 to examine university libraries?", option_1: "Wadia Committee", option_2: "Kothari Commission", option_3: "Mehrotra Committee", option_4: "Damodaran Committee", answer: 1, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Wadia Committee", solution_text: "The UGC constituted a review committee under the chairmanship of Prof. A.R. Wadia in 1967 to examine the organizational setup of university libraries and library science training techniques." },
+  { question: "The Damodaran Committee (1970) focused on reorganization of which educational sector?", option_1: "Medical Education", option_2: "Secondary Education", option_3: "Polytechnic Education", option_4: "Agricultural Education", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Polytechnic Education", solution_text: "The Government of India constituted the Damodaran Committee in 1970 specifically for the Reorganization and Development of Polytechnic Education." },
+  { question: "Under Delivery of Books Act 1954, what is the penalty for publisher contravention?", option_1: "Fine extending to Rs. 500", option_2: "Fine extending to Rs. 50 plus value of book", option_3: "Up to three months imprisonment", option_4: "Revocation of publishing license", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Fine up to Rs. 50 plus book value", solution_text: "The Act stipulates a penalty where the publisher is punishable with a fine that may extend to fifty rupees and an additional fine equivalent to the value of the book." },
+  { question: "Who drafted 'Indian Public Library Legislation: A Model for 21st Century' in 2008?", option_1: "Dr. M.D. Sen", option_2: "V. Venkatappaiah", option_3: "Dr. S.R. Ijari", option_4: "Dr. P.N. Kaula", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Dr. S.R. Ijari", solution_text: "Dr. S.R. Ijari, a Professor from Karnatak University, Dharwad, drafted the 'Indian Public Library Legislation: A Model for Twenty-First Century' in 2008." },
+  { question: "What does Indian Standard 'IS 15339:2003' provide guidelines for?", option_1: "Academic Library Infrastructure", option_2: "Public Library Services", option_3: "Special Library Automation", option_4: "School Library Maintenance", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Public Library Services", solution_text: "The Indian Standard 'IS 15339:2003' specifically relates to providing structured guidelines for services provided by public libraries." },
+  { question: "Which committee recommended 20% of university budget should go to library?", option_1: "Radhakrishnan Commission", option_2: "Kothari Commission", option_3: "Raj Committee", option_4: "Wadia Committee", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Raj Committee", solution_text: "The Karnataka State Universities Review Committee (popularly known as the Raj Commission) boldly recommended that about 20% of the college budget should go to the library." },
+  { question: "The Mudaliar Commission (1952-53) was set up to examine the system of?", option_1: "Primary Education", option_2: "Secondary Education", option_3: "Higher Education", option_4: "Technical Education", answer: 2, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Secondary Education", solution_text: "The Mudaliar Commission, chaired by Dr. A. Lakshmanaswami Mudaliar, was appointed to examine and reform the system of secondary education in India." },
+  { question: "When was Central Information Commission established under RTI Act?", option_1: "May 5, 2005", option_2: "August 15, 2005", option_3: "October 12, 2005", option_4: "December 28, 2005", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "October 12, 2005", solution_text: "The Central Information Commission was officially established on October 12, 2005, under the provisions of the RTI Act to cover all Central Public Authorities." },
+  { question: "The Indian Universities Commission was appointed in 1902 on instructions of which Viceroy?", option_1: "Lord Mountbatten", option_2: "Lord Dalhousie", option_3: "Lord Curzon", option_4: "Lord Ripon", answer: 3, positive_marks: 1.5, negative_marks: 0.5, solution_heading: "Lord Curzon", solution_text: "The Indian Universities Commission was appointed in 1902 on the instructions of Viceroy Lord Curzon to make recommendations for reforms in university education." }
+];
+
+let currentQuestion = 0;
+let answers = {};
+let markedForReview = {};
+let submitted = false;
+let testStarted = false;
+let timerInterval = null;
+let endTime = null;
+let questionsModal = null;
+let submitConfirmModal = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    questionsModal = new bootstrap.Modal(document.getElementById('questionsModal'));
+    submitConfirmModal = new bootstrap.Modal(document.getElementById('submitConfirmModal'));
+    checkSavedProgress();
+});
+
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification alert alert-' + (type === 'success' ? 'success' : type === 'error' ? 'danger' : 'warning');
+    toast.style.background = type === 'success' ? '#E8F5E9' : type === 'error' ? '#FFEBEE' : '#FFF3E0';
+    toast.style.color = type === 'success' ? '#2E7D32' : type === 'error' ? '#C62828' : '#F57C00';
+    toast.style.border = 'none';
+    toast.style.borderRadius = '12px';
+    toast.style.padding = '12px 20px';
+    toast.style.marginBottom = '10px';
+    toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+    toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>${message}`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+function saveProgress() {
+    if (!testStarted || submitted) { showToast('Quiz not active or already submitted!', 'error'); return; }
+    const progress = { answers, markedForReview, currentQuestion, endTime: endTime ? endTime.getTime() : null, timestamp: new Date().getTime() };
+    localStorage.setItem('libflix_quiz_progress_legislation', JSON.stringify(progress));
+    showToast('Progress saved successfully!', 'success');
+}
+
+function loadProgress() {
+    const saved = localStorage.getItem('libflix_quiz_progress_legislation');
+    if (saved) {
+        try { const progress = JSON.parse(saved); if (progress.endTime && progress.endTime > Date.now()) return progress; } catch(e) {}
+    }
+    return null;
+}
+
+function checkSavedProgress() { if (loadProgress()) document.getElementById('resume-banner').style.display = 'block'; }
+function resumeQuiz() { const p = loadProgress(); if(p) { answers=p.answers; markedForReview=p.markedForReview; currentQuestion=p.currentQuestion; if(p.endTime) endTime=new Date(p.endTime); startTest(true); showToast('Quiz resumed!','success'); } else { showToast('No saved progress!','error'); document.getElementById('resume-banner').style.display='none'; } }
+function resetAndStart() { localStorage.removeItem('libflix_quiz_progress_legislation'); answers={}; markedForReview={}; currentQuestion=0; submitted=false; if(timerInterval) clearInterval(timerInterval); startTest(false); showToast('Reset & fresh start!','success'); }
+function restartQuiz() { localStorage.removeItem('libflix_quiz_progress_legislation'); answers={}; markedForReview={}; currentQuestion=0; submitted=false; testStarted=false; if(timerInterval) clearInterval(timerInterval); document.getElementById('test-content').style.display='none'; document.getElementById('bottom-nav').style.display='none'; document.getElementById('test-actions').style.display='none'; document.getElementById('pre-test-actions').style.display='flex'; document.getElementById('welcome-screen').style.display='block'; if(questionsModal && questionsModal._element.classList.contains('show')) questionsModal.hide(); if(submitConfirmModal && submitConfirmModal._element.classList.contains('show')) submitConfirmModal.hide(); showToast('Quiz restarted!','success'); }
+function startTest(resuming=false) { testStarted=true; if(!resuming){ answers={}; markedForReview={}; currentQuestion=0; endTime=new Date(Date.now()+30*60*1000); localStorage.removeItem('libflix_quiz_progress_legislation'); } else if(!endTime) endTime=new Date(Date.now()+30*60*1000); document.getElementById('welcome-screen').style.display='none'; document.getElementById('test-content').style.display='block'; document.getElementById('bottom-nav').style.display='flex'; document.getElementById('pre-test-actions').style.display='none'; document.getElementById('test-actions').style.display='flex'; showQuestion(currentQuestion); startTimer(); updateStats(); }
+function startTimer(){ const timerEl=document.getElementById('timer'); if(timerInterval) clearInterval(timerInterval); timerInterval=setInterval(()=>{ if(!testStarted||submitted){ if(submitted)clearInterval(timerInterval); return; } const left=Math.max(0,Math.floor((endTime-Date.now())/1000)); if(left===0){ clearInterval(timerInterval); submitTest(); return; } const m=Math.floor(left/60),s=left%60; timerEl.innerHTML=`<i class="far fa-clock me-1"></i>${pad(m)}:${pad(s)}`; if(left<=60){ timerEl.classList.add('danger'); timerEl.classList.remove('warning'); } else if(left<=120){ timerEl.classList.add('warning'); timerEl.classList.remove('danger'); } else{ timerEl.classList.remove('warning','danger'); } },1000); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function updateStats(){ const attempted=Object.keys(answers).length, marked=Object.keys(markedForReview).filter(q=>markedForReview[q]).length, notAttempted=questions.length-attempted; document.getElementById('mini-attempted').textContent=attempted; document.getElementById('mini-skipped').textContent=notAttempted; document.getElementById('mini-marked').textContent=marked; document.getElementById('mini-total').textContent=`${currentQuestion+1} / ${questions.length}`; }
+function showQuestion(index){ currentQuestion=index; const q=questions[index]; updateStats(); document.getElementById('prev-btn').disabled=index===0; document.getElementById('next-btn').disabled=index===questions.length-1; const userAns=answers[index], isMarked=markedForReview[index]; let statusHtml=''; if(userAns!==undefined) statusHtml=`<span class="question-status answered"><i class="fas fa-check-circle"></i> Answered</span>`; else if(isMarked) statusHtml=`<span class="question-status marked"><i class="fas fa-bookmark"></i> Marked for Review</span>`; else statusHtml=`<span class="question-status unanswered"><i class="fas fa-circle"></i> Not Attempted</span>`; const letters=['A','B','C','D']; let optionsHtml=''; for(let i=1;i<=4;i++){ if(!q[`option_${i}`]) break; const sel=userAns===i?'selected':''; optionsHtml+=`<div class="option-card ${sel}" data-option="${letters[i-1]}" onclick="selectAnswer(${i})">${q[`option_${i}`]}</div>`; } document.getElementById('question-container').innerHTML=`<div class="question-header"><div class="question-number"><i class="fas fa-question-circle" style="color:var(--primary-light)"></i> Question ${index+1} of ${questions.length}</div>${statusHtml}</div><div class="question-box">${q.question}</div><div class="options-container">${optionsHtml}</div>`; }
+function selectAnswer(optionIndex){ if(!testStarted||submitted) return; answers[currentQuestion]=optionIndex; if(markedForReview[currentQuestion]) delete markedForReview[currentQuestion]; showQuestion(currentQuestion); updateQuestionsGrid(); saveProgress(); }
+function markForReview(){ if(!testStarted||submitted) return; if(answers[currentQuestion]===undefined){ markedForReview[currentQuestion]=!markedForReview[currentQuestion]; showQuestion(currentQuestion); updateQuestionsGrid(); saveProgress(); showToast(markedForReview[currentQuestion]?'Marked for review':'Review mark removed','info'); } else showToast('Cannot mark answered questions.','warning'); }
+function nextQuestion(){ if(currentQuestion<questions.length-1){ showQuestion(currentQuestion+1); saveProgress(); } }
+function prevQuestion(){ if(currentQuestion>0){ showQuestion(currentQuestion-1); saveProgress(); } }
+function showQuestionsGrid(){ generateQuestionsGrid(); if(questionsModal) questionsModal.show(); else new bootstrap.Modal(document.getElementById('questionsModal')).show(); }
+function generateQuestionsGrid(){ const grid=document.getElementById('questions-grid'); grid.innerHTML=''; questions.forEach((_,i)=>{ const btn=document.createElement('button'); btn.className='grid-btn'; btn.textContent=i+1; if(i===currentQuestion) btn.classList.add('active'); else if(markedForReview[i]) btn.classList.add('marked'); else if(answers[i]!==undefined) btn.classList.add('answered'); btn.onclick=()=>{ if(questionsModal) questionsModal.hide(); else bootstrap.Modal.getInstance(document.getElementById('questionsModal')).hide(); showQuestion(i); }; grid.appendChild(btn); }); }
+function updateQuestionsGrid(){ const modal=document.getElementById('questionsModal'); if(modal && modal.classList.contains('show')) generateQuestionsGrid(); }
+function confirmSubmit(){ const attempted=Object.keys(answers).length, notAttempted=questions.length-attempted; document.getElementById('submit-summary').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;text-align:center;"><div style="background:#E8F5E9;border-radius:10px;padding:0.9rem;"><div style="font-size:1.5rem;font-weight:700;color:#2E7D32;">${attempted}</div><div style="font-size:0.78rem;color:#555;font-weight:600;">Attempted</div></div><div style="background:#FFF3E0;border-radius:10px;padding:0.9rem;"><div style="font-size:1.5rem;font-weight:700;color:#F57C00;">${notAttempted}</div><div style="font-size:0.78rem;color:#555;font-weight:600;">Not Attempted</div></div><div style="background:#E3F2FD;border-radius:10px;padding:0.9rem;"><div style="font-size:1.5rem;font-weight:700;color:var(--primary-mid);">${questions.length}</div><div style="font-size:0.78rem;color:#555;font-weight:600;">Total</div></div></div>`; if(submitConfirmModal) submitConfirmModal.show(); else new bootstrap.Modal(document.getElementById('submitConfirmModal')).show(); }
+function finalSubmit(){ if(submitConfirmModal) submitConfirmModal.hide(); else bootstrap.Modal.getInstance(document.getElementById('submitConfirmModal')).hide(); submitTest(); }
+function submitTest(){ if(submitted) return; submitted=true; testStarted=false; clearInterval(timerInterval); localStorage.removeItem('libflix_quiz_progress_legislation'); let correct=0,incorrect=0,totalMarks=0; const letters=['A','B','C','D']; const solutionsHtml=questions.map((q,index)=>{ const correctAns=parseInt(q.answer), userAns=answers[index]; let status='not-attempted'; if(userAns!==undefined){ if(userAns===correctAns){ correct++; totalMarks+=parseFloat(q.positive_marks||1.5); status='correct'; } else{ incorrect++; totalMarks-=parseFloat(q.negative_marks||0.5); status='incorrect'; } } let optionsHtml=''; for(let i=1;i<=4;i++){ if(!q[`option_${i}`]) break; let cls='solution-option'; if(i===correctAns) cls+=' correct'; if(userAns===i && i!==correctAns) cls+=' user-incorrect'; optionsHtml+=`<div class="${cls}" data-option="${letters[i-1]}">${q[`option_${i}`]}</div>`; } const statusBadge=status==='correct'?`<span class="solution-status correct-answer"><i class="fas fa-check-circle"></i> Correct (+${q.positive_marks||1.5})</span>`:status==='incorrect'?`<span class="solution-status wrong-answer"><i class="fas fa-times-circle"></i> Wrong (-${q.negative_marks||0.5})</span>`:`<span class="solution-status not-attempted"><i class="fas fa-minus-circle"></i> Not Attempted (0)</span>`; const explanation=`<div class="solution-explanation"><h6><i class="fas fa-lightbulb"></i> ${q.solution_heading||'Explanation'}</h6><div class="solution-explanation-content">${q.solution_text||''}</div></div>`; return `<div class="solution-card"><div class="solution-q-header"><div class="solution-q-num"><i class="fas fa-question-circle" style="color:var(--primary-light)"></i> Question ${index+1}</div>${statusBadge}</div><div class="solution-question">${q.question}</div>${optionsHtml}${explanation}</div>`; }).join(''); const skipped=questions.length-correct-incorrect; const finalScore=Math.max(0,totalMarks); const maxPossible=questions.length*1.5; document.getElementById('test-content').innerHTML=`<div style="max-width:820px;margin:2rem auto;padding:1rem;"><div class="result-hero"><div style="font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.7);margin-bottom:0.5rem;">Quiz Complete</div><div class="result-score">${finalScore.toFixed(2)} / ${maxPossible.toFixed(1)}</div><div class="result-score-label">Your Score (${((finalScore/maxPossible)*100).toFixed(1)}%)</div><div class="result-stats"><div class="result-stat-card"><div class="result-stat-val" style="color:#2E7D32">${correct}</div><div class="result-stat-lbl">Correct</div></div><div class="result-stat-card"><div class="result-stat-val" style="color:#C62828">${incorrect}</div><div class="result-stat-lbl">Wrong</div></div><div class="result-stat-card"><div class="result-stat-val" style="color:#F57C00">${skipped}</div><div class="result-stat-lbl">Not Attempted</div></div></div></div><div class="alert alert-info"><i class="fas fa-chart-line"></i> <strong>Performance Summary:</strong> ${finalScore>=maxPossible*0.75?'Excellent! 🌟':finalScore>=maxPossible*0.5?'Good job! 👍':finalScore>=maxPossible*0.25?'Keep practicing! 📚':'Need more study! 💪'}</div><h5 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--text-dark);margin-bottom:1.4rem;"><i class="fas fa-book-open" style="color:var(--primary-light)"></i> Solutions & Explanations</h5>${solutionsHtml}<div class="d-flex gap-3 mt-4"><button class="btn btn-primary flex-grow-1 restart-quiz-btn" onclick="restartQuiz()"><i class="fas fa-redo-alt"></i> Take New Quiz</button><button class="btn btn-secondary flex-grow-1" onclick="window.location.reload()"><i class="fas fa-sync-alt"></i> Refresh Page</button></div></div>`; document.getElementById('bottom-nav').style.display='none'; document.getElementById('test-actions').style.display='none'; }
+document.addEventListener('keydown', e => { if(!testStarted||submitted) return; if(e.key==='ArrowRight') nextQuestion(); if(e.key==='ArrowLeft') prevQuestion(); if(e.key==='s'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); saveProgress(); } });
+</script>
+</body>
+</html>
